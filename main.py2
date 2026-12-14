@@ -1,0 +1,73 @@
+transactions = []
+
+
+def add_transaction():
+    print("\n--- Add Transaction ---")
+
+    transaction_type = input("Income or expense? ").lower()
+
+    if transaction_type not in ["income", "expense"]:
+        print("Invalid transaction type.")
+        return
+
+    category = input("Category: ")
+
+    try:
+        amount = float(input("Amount (€): "))
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    if amount <= 0:
+        print("Amount must be positive.")
+        return
+
+    transaction = {
+        "type": transaction_type,
+        "category": category,
+        "amount": amount
+    }
+
+    transactions.append(transaction)
+    print("Transaction added successfully!")
+
+
+def show_summary():
+    total_income = 0
+    total_expenses = 0
+
+    for transaction in transactions:
+        if transaction["type"] == "income":
+            total_income += transaction["amount"]
+        else:
+            total_expenses += transaction["amount"]
+
+    balance = total_income - total_expenses
+
+    print("\n--- Financial Summary ---")
+    print(f"Total income: €{total_income:.2f}")
+    print(f"Total expenses: €{total_expenses:.2f}")
+    print(f"Remaining balance: €{balance:.2f}")
+
+
+def main():
+    while True:
+        print("\nPERSONAL FINANCE TRACKER")
+        print("1. Add transaction")
+        print("2. Show summary")
+        print("3. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            add_transaction()
+        elif choice == "2":
+            show_summary()
+        elif choice == "3":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Try again.")
+
+
+main()
